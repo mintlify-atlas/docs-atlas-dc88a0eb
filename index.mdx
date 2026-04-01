@@ -1,97 +1,89 @@
 ---
-title: "Introduction"
-description: "Welcome to the new home for your documentation"
+title: "Welcome to Bun"
+description: "Bun is an all-in-one JavaScript/TypeScript toolkit — runtime, package manager, bundler, and test runner in a single fast binary."
 ---
 
-## Setting up
+Bun is designed to be a drop-in replacement for Node.js. It starts 4x faster, installs packages up to 30x faster than npm, and includes everything you need to build, test, and ship JavaScript/TypeScript applications.
 
-Get your documentation site up and running in minutes.
-
-<Card
-  title="Start here"
-  icon="rocket"
-  href="/quickstart"
-  horizontal
->
-  Follow our three step quickstart guide.
-</Card>
-
-## Make it yours
-
-Design a docs site that looks great and empowers your users.
-
-<Columns cols={2}>
-  <Card
-    title="Edit locally"
-    icon="pen-to-square"
-    href="/development"
-  >
-    Edit your docs locally and preview them in real time.
+<CardGroup cols={2}>
+  <Card title="Runtime" icon="bolt" href="/introduction">
+    Execute JS/TS files with near-zero overhead. TypeScript and JSX work out of the box.
   </Card>
-  <Card
-    title="Customize your site"
-    icon="palette"
-    href="/essentials/settings"
-  >
-    Customize the design and colors of your site to match your brand.
+  <Card title="Package Manager" icon="box" href="/pm/install">
+    Install packages up to 30x faster than npm, with workspaces and a global cache.
   </Card>
-    <Card
-    title="Set up navigation"
-    icon="map"
-    href="/essentials/navigation"
-  >
-    Organize your docs to help users find what they need and succeed with your product.
+  <Card title="Bundler" icon="layer-group" href="/bundler/overview">
+    Bundle TypeScript, JSX, CSS, and HTML for browsers and servers natively.
   </Card>
-  <Card
-    title="API documentation"
-    icon="terminal"
-    href="/api-reference/introduction"
-  >
-    Auto-generate API documentation from OpenAPI specifications.
+  <Card title="Test Runner" icon="flask" href="/test/overview">
+    Jest-compatible test runner with snapshots, mocks, and DOM testing built in.
   </Card>
-</Columns>
+</CardGroup>
 
-## Create beautiful pages
+## Get started in minutes
 
-Everything you need to create world-class documentation.
+<Steps>
+  <Step title="Install Bun">
+    Run the install script to download the single `bun` binary.
 
-<Columns cols={2}>
-  <Card
-    title="Write with MDX"
-    icon="pen-fancy"
-    href="/essentials/markdown"
-  >
-    Use MDX to style your docs pages.
-  </Card>
-  <Card
-    title="Code samples"
-    icon="code"
-    href="/essentials/code"
-  >
-    Add sample code to demonstrate how to use your product.
-  </Card>
-  <Card
-    title="Images"
-    icon="image"
-    href="/essentials/images"
-  >
-    Display images and other media.
-  </Card>
-  <Card
-    title="Reusable snippets"
-    icon="recycle"
-    href="/essentials/reusable-snippets"
-  >
-    Write once and reuse across your docs.
-  </Card>
-</Columns>
+    ```bash
+    curl -fsSL https://bun.sh/install | bash
+    ```
+  </Step>
+  <Step title="Create a project">
+    Initialize a new project or use Bun in an existing Node.js project.
 
-## Need inspiration?
+    ```bash
+    mkdir my-app && cd my-app
+    bun init
+    ```
+  </Step>
+  <Step title="Run your code">
+    Run any TypeScript or JavaScript file directly — no compilation step needed.
 
-<Card
-  title="See complete examples"
-  icon="stars"
-  href="https://mintlify.com/customers"
->
-  Browse our showcase of exceptional documentation sites.
-</Card>
+    ```bash
+    bun run index.ts
+    ```
+  </Step>
+  <Step title="Install dependencies">
+    Install packages from npm faster than any other package manager.
+
+    ```bash
+    bun install
+    ```
+  </Step>
+</Steps>
+
+## Explore by topic
+
+<CardGroup cols={2}>
+  <Card title="HTTP Server" icon="server" href="/runtime/http-server">
+    Build fast HTTP servers with `Bun.serve()` — supports WebSockets, TLS, and streaming.
+  </Card>
+  <Card title="SQLite" icon="database" href="/runtime/sqlite">
+    Query SQLite databases with Bun's built-in, synchronous `bun:sqlite` driver.
+  </Card>
+  <Card title="Shell scripting" icon="terminal" href="/runtime/shell">
+    Use `Bun.$` to write cross-platform shell scripts in TypeScript.
+  </Card>
+  <Card title="Node.js compatibility" icon="node-js" href="/runtime/nodejs-compat">
+    Drop-in compatibility with Node.js APIs, globals, and npm packages.
+  </Card>
+</CardGroup>
+
+## Deployment guides
+
+<CardGroup cols={2}>
+  <Card title="Docker" icon="docker" href="/guides/docker">
+    Containerize your Bun app with an optimized multi-stage Dockerfile.
+  </Card>
+  <Card title="Vercel" icon="triangle" href="/guides/vercel">
+    Deploy serverless Bun functions on Vercel Edge Runtime.
+  </Card>
+  <Card title="AWS Lambda" icon="cloud" href="/guides/aws-lambda">
+    Run Bun on AWS Lambda with a custom runtime layer.
+  </Card>
+  <Card title="Railway" icon="train" href="/guides/railway">
+    One-click deploy Bun applications to Railway.
+  </Card>
+</CardGroup>

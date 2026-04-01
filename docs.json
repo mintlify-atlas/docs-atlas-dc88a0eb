@@ -1,122 +1,202 @@
 {
   "$schema": "https://mintlify.com/docs.json",
-  "theme": "mint",
-  "name": "Mint Starter Kit",
+  "name": "Bun",
+  "theme": "aspen",
   "colors": {
-    "primary": "#16A34A",
-    "light": "#07C983",
-    "dark": "#15803D"
+    "primary": "#bf3b41",
+    "light": "#f7ecd7",
+    "dark": "#090908"
   },
-  "favicon": "/favicon.svg",
+  "favicon": "https://media.brand.dev/7058ae5b-a099-4a64-b62d-eca702857f56.jpg",
+  "logo": {
+    "light": "https://media.brand.dev/0db73c39-8b8c-4210-923e-26568cb5a477.svg",
+    "dark": "https://media.brand.dev/0db73c39-8b8c-4210-923e-26568cb5a477.svg"
+  },
+  "navbar": {
+    "primary": {
+      "type": "github",
+      "href": "https://github.com/oven-sh/bun"
+    }
+  },
+  "footer": {
+    "socials": {
+      "github": "https://github.com/oven-sh/bun",
+      "x": "https://x.com/bunjavascript",
+      "discord": "https://bun.sh/discord"
+    }
+  },
   "navigation": {
     "tabs": [
       {
-        "tab": "Guides",
+        "tab": "Runtime",
         "groups": [
           {
-            "group": "Getting started",
+            "group": "Get Started",
             "pages": [
-              "index",
+              "introduction",
+              "installation",
               "quickstart",
-              "development"
+              "typescript"
             ]
           },
           {
-            "group": "Customization",
+            "group": "Core Runtime",
             "pages": [
-              "essentials/settings",
-              "essentials/navigation"
+              "runtime/overview",
+              "runtime/module-resolution",
+              "runtime/file-types",
+              "runtime/watch-mode",
+              "runtime/debugger"
             ]
           },
           {
-            "group": "Writing content",
+            "group": "HTTP & Networking",
             "pages": [
-              "essentials/markdown",
-              "essentials/code",
-              "essentials/images",
-              "essentials/reusable-snippets"
+              "runtime/http-server",
+              "runtime/websockets",
+              "runtime/fetch",
+              "runtime/tcp-udp"
             ]
           },
           {
-            "group": "AI tools",
+            "group": "Data & I/O",
             "pages": [
-              "ai-tools/cursor",
-              "ai-tools/claude-code",
-              "ai-tools/windsurf"
+              "runtime/file-io",
+              "runtime/sqlite",
+              "runtime/sql",
+              "runtime/s3",
+              "runtime/streams"
+            ]
+          },
+          {
+            "group": "Process & System",
+            "pages": [
+              "runtime/environment-variables",
+              "runtime/shell",
+              "runtime/child-process",
+              "runtime/workers"
+            ]
+          },
+          {
+            "group": "Interop & APIs",
+            "pages": [
+              "runtime/nodejs-compat",
+              "runtime/web-apis",
+              "runtime/ffi",
+              "runtime/plugins"
             ]
           }
         ]
       },
       {
-        "tab": "API reference",
+        "tab": "Package Manager",
         "groups": [
           {
-            "group": "API documentation",
+            "group": "Core Commands",
             "pages": [
-              "api-reference/introduction"
+              "pm/install",
+              "pm/add-remove",
+              "pm/update",
+              "pm/bunx"
             ]
           },
           {
-            "group": "Endpoint examples",
+            "group": "Workspaces & Configuration",
             "pages": [
-              "api-reference/endpoint/get",
-              "api-reference/endpoint/create",
-              "api-reference/endpoint/delete",
-              "api-reference/endpoint/webhook"
+              "pm/workspaces",
+              "pm/lockfile",
+              "pm/registries",
+              "pm/overrides"
+            ]
+          },
+          {
+            "group": "Advanced",
+            "pages": [
+              "pm/global-cache",
+              "pm/lifecycle",
+              "pm/audit",
+              "pm/publish"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Bundler",
+        "groups": [
+          {
+            "group": "Getting Started",
+            "pages": [
+              "bundler/overview",
+              "bundler/fullstack",
+              "bundler/executables"
+            ]
+          },
+          {
+            "group": "Features",
+            "pages": [
+              "bundler/loaders",
+              "bundler/css",
+              "bundler/plugins",
+              "bundler/macros",
+              "bundler/minifier"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Test Runner",
+        "groups": [
+          {
+            "group": "Getting Started",
+            "pages": [
+              "test/overview",
+              "test/writing-tests",
+              "test/configuration"
+            ]
+          },
+          {
+            "group": "Features",
+            "pages": [
+              "test/mocks",
+              "test/snapshots",
+              "test/lifecycle",
+              "test/dom",
+              "test/code-coverage"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Guides",
+        "groups": [
+          {
+            "group": "Deployment",
+            "pages": [
+              "guides/docker",
+              "guides/vercel",
+              "guides/aws-lambda",
+              "guides/railway"
+            ]
+          },
+          {
+            "group": "Ecosystem",
+            "pages": [
+              "guides/react",
+              "guides/nextjs",
+              "guides/elysia",
+              "guides/hono",
+              "guides/express"
+            ]
+          },
+          {
+            "group": "Migration",
+            "pages": [
+              "guides/migrate-from-node",
+              "guides/migrate-from-jest"
             ]
           }
         ]
       }
-    ],
-    "global": {
-      "anchors": [
-        {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
-          "icon": "book-open-cover"
-        },
-        {
-          "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
-          "icon": "newspaper"
-        }
-      ]
-    }
-  },
-  "logo": {
-    "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg"
-  },
-  "navbar": {
-    "links": [
-      {
-        "label": "Support",
-        "href": "mailto:hi@mintlify.com"
-      }
-    ],
-    "primary": {
-      "type": "button",
-      "label": "Dashboard",
-      "href": "https://dashboard.mintlify.com"
-    }
-  },
-  "contextual": {
-    "options": [
-     "copy",
-     "view",
-     "chatgpt",
-     "claude",
-     "perplexity",
-     "mcp",
-     "cursor",
-     "vscode"
-   ]
-  },
-  "footer": {
-    "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
-    }
+    ]
   }
 }

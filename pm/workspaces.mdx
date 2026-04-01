@@ -1,0 +1,137 @@
+---
+title: "Workspaces"
+description: "Build monorepos with multiple packages using Bun's workspace support."
+---
+
+Bun supports `workspaces` in `package.json`, making it straightforward to develop a _monorepo_ composed of several independent packages.
+
+A typical monorepo structure looks like this:
+
+```
+<root>
+├── bun.lock
+├── package.json
+├── tsconfig.json
+└── packages
+    ├── pkg-a
+    │   ├── index.ts
+    │   └── package.json
+    ├── pkg-b
+    │   ├── index.ts
+    │   └── package.json
+    └── pkg-c
+        ├── index.ts
+        └── package.json
+```
+
+## Configuring workspaces
+
+Declare workspaces in the root `package.json` using glob patterns:
+
+```json
+{
+  "name": "my-project",
+  "version": "1.0.0",
+  "workspaces": ["packages/*"]
+}
+```
+
+<Note>
+  Bun supports full glob syntax in `"workspaces"`, including negation patterns. For example: `["packages/**", "!packages/**/test/**"]`.
+</Note>
+
+## Referencing workspace packages
+
+Each workspace has its own `package.json`. Use the `workspace:` protocol to reference other packages in the monorepo:
+
+```json
+{
+  "name": "pkg-a",
+  "version": "1.0.0",
+  "dependencies": {
+    "pkg-b": "workspace:*"
+  }
+}
+```
+
+Supported `workspace:` specifiers:
+
+| Specifier | Resolved to on publish |
+|-----------|------------------------|
+| `workspace:*` | exact current version, e.g. `1.0.1` |
+| `workspace:^` | `^1.0.1` |
+| `workspace:~` | `~1.0.1` |
+| `workspace:1.0.2` | `1.0.2` (overrides `package.json` version) |
+
+When you publish a workspace package, `workspace:` specifiers are automatically replaced with the resolved version.
+
+## Installing dependencies
+
+Running `bun install` from the root installs dependencies for all workspaces. Shared packages are deduplicated and hoisted to the root `node_modules`.
+
+```bash
+bun install
+```
+
+<Note>
+  **Fast monorepo installs** — Bun installs the [Remix](https://github.com/remix-run/remix) monorepo in ~500ms on Linux: 28x faster than npm, 12x faster than Yarn v1, 8x faster than pnpm.
+</Note>
+
+## Benefits
+
+- **Code splitting**: Workspace packages can declare each other as dependencies. `bun install` symlinks local packages instead of downloading from npm.
+- **Deduplication**: Shared dependencies are hoisted to the root `node_modules`, avoiding redundant installations.
+- **Script execution**: Use `--filter` to run scripts across multiple packages.
+
+## Filtering with `--filter`
+
+Install dependencies for a subset of workspaces:
+
+```bash
+# Install for all workspaces matching pkg-* except pkg-c
+bun install --filter "pkg-*" --filter "!pkg-c"
+
+# Install only for the package at a specific path
+bun install --filter "./packages/pkg-a"
+```
+
+Run scripts across matching workspaces:
+
+```bash
+# Run the build script in all packages matching pkg-*
+bun run --filter "pkg-*" build
+
+# Run tests in all workspaces
+bun run --workspaces test
+```
+
+## Shared versions with Catalogs
+
+When many workspace packages share the same dependency versions, define those versions once in the root `package.json` using catalogs and reference them with the `catalog:` protocol.
+
+```json
+{
+  "workspaces": {
+    "packages": ["packages/*"],
+    "catalog": {
+      "react": "^18.0.0",
+      "typescript": "^5.0.0"
+    }
+  }
+}
+```
+
+Then in a workspace `package.json`:
+
+```json
+{
+  "dependencies": {
+    "react": "catalog:"
+  },
+  "devDependencies": {
+    "typescript": "catalog:"
+  }
+}
+```
+
+Updating the catalog version in the root automatically updates every package that references it.

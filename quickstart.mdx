@@ -1,80 +1,144 @@
 ---
-title: "Quickstart"
-description: "Start building awesome documentation in minutes"
+title: Quickstart
+description: Build a working HTTP server with Bun in under 5 minutes.
 ---
 
-## Get started in three steps
+This guide walks you from zero to a running HTTP server. You'll initialize a project, write a server using `Bun.serve()`, and run it — all without any compilation step.
 
-Get your documentation site running locally and make your first customization.
+<Info>
+  You need Bun installed before starting. See [Installation](/installation) if you haven't done that yet.
+</Info>
 
-### Step 1: Set up your local environment
+<Steps>
+  <Step title="Create a new project">
+    Run `bun init` to scaffold a new project. Pass a directory name to create it in a subdirectory:
 
-<AccordionGroup>
-  <Accordion icon="copy" title="Clone your docs locally">
-    During the onboarding process, you created a GitHub repository with your docs content if you didn't already have one. You can find a link to this repository in your [dashboard](https://dashboard.mintlify.com).
-    
-    To clone the repository locally so that you can make and preview changes to your docs, follow the [Cloning a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) guide in the GitHub docs.
-  </Accordion>
-  <Accordion icon="rectangle-terminal" title="Start the preview server">
-    1. Install the Mintlify CLI: `npm i -g mint`
-    2. Navigate to your docs directory and run: `mint dev`
-    3. Open `http://localhost:3000` to see your docs live!
-    
-    <Tip>Your preview updates automatically as you edit files.</Tip>
-  </Accordion>
-</AccordionGroup>
+    ```bash
+    bun init my-app
+    ```
 
-### Step 2: Deploy your changes
+    Bun prompts you to choose a template. Select **Blank** for this guide:
 
-<AccordionGroup>
-  <Accordion icon="github" title="Install our GitHub app">
-    Install the Mintlify GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app).
-    
-    Our GitHub app automatically deploys your changes to your docs site, so you don't need to manage deployments yourself.
-</Accordion>
-<Accordion icon="palette" title="Update your site name and colors">
-    For a first change, let's update the name and colors of your docs site.
+    ```
+    ✓ Select a project template: Blank
 
-    1. Open `docs.json` in your editor.
-    2. Change the `"name"` field to your project name.
-    3. Update the `"colors"` to match your brand.
-    4. Save and see your changes instantly at `http://localhost:3000`.
+    - .gitignore
+    - index.ts
+    - tsconfig.json (for editor autocomplete)
+    - README.md
+    ```
 
-    <Tip>Try changing the primary color to see an immediate difference!</Tip>
-  </Accordion>
-</AccordionGroup>
+    This creates a `my-app/` directory with a minimal TypeScript project. The `tsconfig.json` is configured for Bun and includes type definitions automatically.
+  </Step>
 
-### Step 3: Go live
+  <Step title="Run the default file">
+    Move into the project directory and run the generated `index.ts`:
 
-<Accordion icon="rocket" title="Publish your docs">
-  1. Commit and push your changes.
-  2. Your docs will update and be live in moments!
-</Accordion>
+    ```bash
+    cd my-app
+    bun run index.ts
+    ```
 
-## Next steps
+    ```
+    Hello via Bun!
+    ```
 
-Now that you have your docs running, explore these key features:
+    Bun executes TypeScript directly — no compilation step, no `tsc`, no build output.
+  </Step>
+
+  <Step title="Write an HTTP server">
+    Replace the contents of `index.ts` with a simple HTTP server using `Bun.serve()`:
+
+    ```typescript index.ts
+    const server = Bun.serve({
+      port: 3000,
+      fetch(req) {
+        return new Response("Hello from Bun!");
+      },
+    });
+
+    console.log(`Listening on http://localhost:${server.port}`);
+    ```
+
+    Run it:
+
+    ```bash
+    bun run index.ts
+    ```
+
+    ```
+    Listening on http://localhost:3000
+    ```
+
+    Open [http://localhost:3000](http://localhost:3000) in your browser. You should see `Hello from Bun!`.
+
+    `Bun.serve()` accepts a `fetch` handler that receives a standard [`Request`](https://developer.mozilla.org/en-US/docs/Web/API/Request) and must return a [`Response`](https://developer.mozilla.org/en-US/docs/Web/API/Response). These are the same Web APIs used in service workers and edge runtimes.
+  </Step>
+
+  <Step title="Add routing">
+    `Bun.serve()` also supports a `routes` object for declarative routing without a framework:
+
+    ```typescript index.ts
+    const server = Bun.serve({
+      port: 3000,
+      routes: {
+        "/": () => new Response("Hello from Bun!"),
+        "/health": () => new Response("OK"),
+      },
+      fetch(req) {
+        // fallback for unmatched routes
+        return new Response("Not found", { status: 404 });
+      },
+    });
+
+    console.log(`Listening on http://localhost:${server.port}`);
+    ```
+
+    Run it again and visit [http://localhost:3000/health](http://localhost:3000/health).
+  </Step>
+
+  <Step title="Add a package.json script">
+    Open `package.json` and add a `start` script so you can run the server with a short command:
+
+    ```json package.json
+    {
+      "name": "my-app",
+      "module": "index.ts",
+      "type": "module",
+      "scripts": {
+        "start": "bun run index.ts"
+      },
+      "devDependencies": {
+        "@types/bun": "latest"
+      }
+    }
+    ```
+
+    Now start the server with:
+
+    ```bash
+    bun run start
+    ```
+
+    <Note>
+      `bun run` is roughly **28x faster than `npm run`** — 6ms vs 170ms of overhead per invocation. For projects with many scripts, this adds up quickly.
+    </Note>
+  </Step>
+</Steps>
+
+You now have a working Bun HTTP server. Here are some natural next steps:
 
 <CardGroup cols={2}>
-
-<Card title="Write Content" icon="pen-to-square" href="/essentials/markdown">
-  Learn MDX syntax and start writing your documentation.
-</Card>
-
-<Card title="Customize style" icon="palette" href="/essentials/settings">
-  Make your docs match your brand perfectly.
-</Card>
-
-<Card title="Add code examples" icon="square-code" href="/essentials/code">
-  Include syntax-highlighted code blocks.
-</Card>
-
-<Card title="API documentation" icon="code" href="/api-reference/introduction">
-  Auto-generate API docs from OpenAPI specs.
-</Card>
-
+  <Card title="TypeScript" icon="file-code" href="/typescript">
+    Learn how Bun handles TypeScript natively, including recommended tsconfig settings.
+  </Card>
+  <Card title="HTTP server API" icon="server" href="/runtime/http-server">
+    Explore the full `Bun.serve()` API: WebSockets, TLS, streaming responses, and more.
+  </Card>
+  <Card title="Package manager" icon="box" href="/pm/install">
+    Install npm packages with `bun add` and manage dependencies faster than npm.
+  </Card>
+  <Card title="Test runner" icon="flask" href="/test/overview">
+    Write and run Jest-compatible tests with `bun test`.
+  </Card>
 </CardGroup>
-
-<Note>
-  **Need help?** See our [full documentation](https://mintlify.com/docs) or join our [community](https://mintlify.com/community).
-</Note>

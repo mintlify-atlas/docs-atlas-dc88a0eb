@@ -1,0 +1,217 @@
+{
+  "projectType": "cli-tool",
+  "projectName": "Bun",
+  "projectDescription": "An all-in-one JavaScript/TypeScript toolkit: ultra-fast runtime, package manager, bundler, and test runner in a single binary.",
+  "theme": "aspen",
+  "primaryColor": "#bf3b41",
+  "lightColor": "#f7ecd7",
+  "darkColor": "#090908",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Runtime",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "installation",
+              "quickstart",
+              "typescript"
+            ]
+          },
+          {
+            "group": "Core Runtime",
+            "pages": [
+              "runtime/overview",
+              "runtime/module-resolution",
+              "runtime/file-types",
+              "runtime/watch-mode",
+              "runtime/debugger"
+            ]
+          },
+          {
+            "group": "HTTP & Networking",
+            "pages": [
+              "runtime/http-server",
+              "runtime/websockets",
+              "runtime/fetch",
+              "runtime/tcp-udp"
+            ]
+          },
+          {
+            "group": "Data & I/O",
+            "pages": [
+              "runtime/file-io",
+              "runtime/sqlite",
+              "runtime/sql",
+              "runtime/s3",
+              "runtime/streams"
+            ]
+          },
+          {
+            "group": "Process & System",
+            "pages": [
+              "runtime/environment-variables",
+              "runtime/shell",
+              "runtime/child-process",
+              "runtime/workers"
+            ]
+          },
+          {
+            "group": "Interop & APIs",
+            "pages": [
+              "runtime/nodejs-compat",
+              "runtime/web-apis",
+              "runtime/ffi",
+              "runtime/plugins"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Package Manager",
+        "groups": [
+          {
+            "group": "Core Commands",
+            "pages": [
+              "pm/install",
+              "pm/add-remove",
+              "pm/update",
+              "pm/bunx"
+            ]
+          },
+          {
+            "group": "Workspaces & Configuration",
+            "pages": [
+              "pm/workspaces",
+              "pm/lockfile",
+              "pm/registries",
+              "pm/overrides"
+            ]
+          },
+          {
+            "group": "Advanced",
+            "pages": [
+              "pm/global-cache",
+              "pm/lifecycle",
+              "pm/audit",
+              "pm/publish"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Bundler",
+        "groups": [
+          {
+            "group": "Getting Started",
+            "pages": [
+              "bundler/overview",
+              "bundler/fullstack",
+              "bundler/executables"
+            ]
+          },
+          {
+            "group": "Features",
+            "pages": [
+              "bundler/loaders",
+              "bundler/css",
+              "bundler/plugins",
+              "bundler/macros",
+              "bundler/minifier"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Test Runner",
+        "groups": [
+          {
+            "group": "Getting Started",
+            "pages": [
+              "test/overview",
+              "test/writing-tests",
+              "test/configuration"
+            ]
+          },
+          {
+            "group": "Features",
+            "pages": [
+              "test/mocks",
+              "test/snapshots",
+              "test/lifecycle",
+              "test/dom",
+              "test/code-coverage"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Guides",
+        "groups": [
+          {
+            "group": "Deployment",
+            "pages": [
+              "guides/docker",
+              "guides/vercel",
+              "guides/aws-lambda",
+              "guides/railway"
+            ]
+          },
+          {
+            "group": "Ecosystem",
+            "pages": [
+              "guides/react",
+              "guides/nextjs",
+              "guides/elysia",
+              "guides/hono",
+              "guides/express"
+            ]
+          },
+          {
+            "group": "Migration",
+            "pages": [
+              "guides/migrate-from-node",
+              "guides/migrate-from-jest"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Ultra-fast JavaScript/TypeScript runtime (4x faster startup than Node.js)",
+    "Built-in package manager (up to 30x faster than npm)",
+    "Native bundler with TypeScript, JSX, CSS, and HTML support",
+    "Jest-compatible test runner with snapshots and DOM testing",
+    "Node.js-compatible APIs and module resolution",
+    "Web-standard APIs (fetch, WebSocket, ReadableStream)",
+    "Built-in SQLite, S3, Redis, and SQL integrations",
+    "Cross-platform shell scripting with Bun.$ API",
+    "Foreign Function Interface (FFI) for native code",
+    "Single-file executable compilation"
+  ],
+  "publicApiSurface": [
+    "bun run",
+    "bun install",
+    "bun build",
+    "bun test",
+    "bunx",
+    "Bun.serve()",
+    "Bun.file()",
+    "Bun.write()",
+    "Bun.spawn()",
+    "Bun.$`shell command`",
+    "Bun.sqlite / import 'bun:sqlite'",
+    "Bun.redis / import 'bun:redis'",
+    "Bun.sql / import 'bun:sql'",
+    "Bun.s3 / import 'bun:s3'",
+    "Bun.hash()",
+    "Bun.password.hash()",
+    "Bun.Glob",
+    "Bun.FFI",
+    "import 'bun:test'",
+    "import 'bun:ffi'"
+  ]
+}
